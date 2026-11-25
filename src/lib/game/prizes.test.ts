@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { PRIZES, prizeFor } from './prizes';
-import { scoreFromDx } from './sim';
+import { TIERS } from './config';
 
 describe('prizeFor', () => {
-	it('межі порогів: футболка лише за 100%, брелок від 50%, решта — стікери', () => {
+	it('межі порогів: футболка від 95%, брелок від 75%, решта — стікери', () => {
 		expect(prizeFor(100).id).toBe('tshirt');
-		expect(prizeFor(99.9).id).toBe('keychain');
-		expect(prizeFor(50).id).toBe('keychain');
-		expect(prizeFor(49.9).id).toBe('stickers');
+		expect(prizeFor(95).id).toBe('tshirt');
+		expect(prizeFor(94.9).id).toBe('keychain');
+		expect(prizeFor(75).id).toBe('keychain');
+		expect(prizeFor(74.9).id).toBe('stickers');
+		expect(prizeFor(50).id).toBe('stickers');
 	});
 
 	it('0% теж отримує мерч: зарано, запізно й промах ідуть зі стікерами', () => {
@@ -18,9 +20,8 @@ describe('prizeFor', () => {
 		expect(PRIZES.map((p) => p.id)).toEqual(['tshirt', 'keychain', 'stickers']);
 	});
 
-	it('футболку дає те, що гравець бачить як 100.0%, і не дає 99.9%', () => {
-		expect(prizeFor(scoreFromDx(0)).id).toBe('tshirt');
-		expect(prizeFor(scoreFromDx(0.5)).id).toBe('keychain');
+	it('футболка й вердикт «Перехоплено» мають один поріг: гравець бачить, що виграв', () => {
+		expect(PRIZES[0].min).toBe(TIERS.intercepted);
 	});
 
 	it('список іде від дорогого до дешевого, інакше пошук дасть не той приз', () => {

@@ -10,13 +10,13 @@ export interface Prize {
 }
 
 /**
- * Мерч за результат, від дорогого до дешевого — список і пороги від замовника (15.11.2026).
- * Пороги спільні для всіх рівнів. Футболка — лише за 100.0% на екрані, тобто за влучання без
- * жодного зсуву. Картинки — заглушки: фото можна покласти в static/merch і змінити тут image.
+ * Мерч за результат, від дорогого до дешевого — список від замовника (15.11.2026), пороги
+ * змінені на його прохання 26.11.2026: футболка від 95%, брелок від 75%. Пороги спільні для
+ * всіх рівнів. Картинки — заглушки: фото можна покласти в static/merch і змінити тут image.
  */
 export const PRIZES: readonly Prize[] = [
-	{ id: 'tshirt', min: 100, image: '/merch/tshirt.svg', name: { en: 'T-shirt', uk: 'Футболка' } },
-	{ id: 'keychain', min: 50, image: '/merch/keychain.svg', name: { en: 'Keychain', uk: 'Брелок' } },
+	{ id: 'tshirt', min: 95, image: '/merch/tshirt.svg', name: { en: 'T-shirt', uk: 'Футболка' } },
+	{ id: 'keychain', min: 75, image: '/merch/keychain.svg', name: { en: 'Keychain', uk: 'Брелок' } },
 	{ id: 'stickers', min: 0, image: '/merch/stickers.svg', name: { en: 'Stickers', uk: 'Стікери' } }
 ];
 

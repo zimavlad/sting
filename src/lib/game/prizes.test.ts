@@ -3,9 +3,9 @@ import { PRIZES, prizeFor } from './prizes';
 import { TIERS } from './config';
 
 describe('prizeFor', () => {
-	it('межі порогів: футболка від 95%, лимонад від 75%, решта — стікери', () => {
-		expect(prizeFor(100).id).toBe('tshirt');
-		expect(prizeFor(95).id).toBe('tshirt');
+	it('межі порогів: брелок від 95%, лимонад від 75%, решта — стікери', () => {
+		expect(prizeFor(100).id).toBe('keychain');
+		expect(prizeFor(95).id).toBe('keychain');
 		expect(prizeFor(94.9).id).toBe('lemonade');
 		expect(prizeFor(75).id).toBe('lemonade');
 		expect(prizeFor(74.9).id).toBe('stickers');
@@ -17,10 +17,10 @@ describe('prizeFor', () => {
 	});
 
 	it('призів рівно три, як погодив замовник', () => {
-		expect(PRIZES.map((p) => p.id)).toEqual(['tshirt', 'lemonade', 'stickers']);
+		expect(PRIZES.map((p) => p.id)).toEqual(['keychain', 'lemonade', 'stickers']);
 	});
 
-	it('футболка й вердикт «Перехоплено» мають один поріг: гравець бачить, що виграв', () => {
+	it('головний приз і вердикт «Перехоплено» мають один поріг: гравець бачить, що виграв', () => {
 		expect(PRIZES[0].min).toBe(TIERS.intercepted);
 	});
 

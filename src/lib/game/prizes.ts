@@ -11,12 +11,14 @@ export interface Prize {
 
 /**
  * Мерч за результат, від дорогого до дешевого — список від замовника (15.11.2026), пороги
- * змінені на його прохання 26.11.2026: футболка від 95%, брелок від 75%. Пороги спільні для
- * всіх рівнів. Картинки — заглушки: фото можна покласти в static/merch і змінити тут image.
+ * змінені на його прохання 26.11.2026: футболка від 95%, брелок від 75%; того ж дня брелок
+ * замінено на лимонад (банка 0,33). Пороги спільні для всіх рівнів. Картинки — заглушки: фото
+ * можна покласти в static/merch і змінити тут image. static/merch/keychain.svg лишаємо: кіоск,
+ * що ще на старій версії, бере його з сервера, поки не перезавантажиться на екрані очікування.
  */
 export const PRIZES: readonly Prize[] = [
 	{ id: 'tshirt', min: 95, image: '/merch/tshirt.svg', name: { en: 'T-shirt', uk: 'Футболка' } },
-	{ id: 'keychain', min: 75, image: '/merch/keychain.svg', name: { en: 'Keychain', uk: 'Брелок' } },
+	{ id: 'lemonade', min: 75, image: '/merch/lemonade.svg', name: { en: 'Lemonade', uk: 'Лимонад' } },
 	{ id: 'stickers', min: 0, image: '/merch/stickers.svg', name: { en: 'Stickers', uk: 'Стікери' } }
 ];
 

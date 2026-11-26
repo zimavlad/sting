@@ -13,10 +13,12 @@ const CACHE = `sting-${version}`;
 const ASSETS = new Set([...build, ...files, ...prerendered]);
 
 sw.addEventListener('install', (event) => {
+	// cache: 'reload' — повз HTTP-кеш браузера: сервер не шле Cache-Control, і браузер міг би
+	// вважати стару головну сторінку свіжою, тоді кіоск після деплою лишався б на старій версії.
 	event.waitUntil(
 		caches
 			.open(CACHE)
-			.then((cache) => cache.addAll([...ASSETS]))
+			.then((cache) => cache.addAll([...ASSETS].map((url) => new Request(url, { cache: 'reload' }))))
 			.then(() => sw.skipWaiting())
 	);
 });
